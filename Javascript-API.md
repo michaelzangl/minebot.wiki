@@ -5,6 +5,8 @@ The javascript file is executed independently from the main game loop. That mean
 
 Mind that you can freeze Minecraft by adding an infinite loop to your javascript.
 
+You can 
+
 # Events
 Still to decide how this is done. Events that should be handled:
 * A generic Tick-Event (called every tick)
@@ -13,14 +15,14 @@ Still to decide how this is done. Events that should be handled:
 * Bot errors (like not standing on ...)
 
 # Strategies
-Minebot works with socalled strategies. A strategy tells the bot what to do until the strategy states that it is done. Strategies can be stacked, in which case the strategies higher up the stack act as dominant strategies. Lower strategies get can work as soon as the higher strategies are done. The higher ones can take over any time, but most of them let the lower strategies finish the current piece of work before they take over.
+Minebot works with strategies. A strategy tells the bot what to do until the strategy states that it is done. Strategies can be stacked, in which case the strategies higher up the stack act as dominant strategies. Lower strategies get can work as soon as the higher strategies are done. The higher ones can take over any time, but most of them let the lower strategies finish the current piece of work before they take over.
 
 Higher strategies can also force the lower ones to abort. This is e.g. used by the stop strategies.
 
 # Command list
 All commands are accessible using the minescript-Object. You can use a with-Statement if you want to, mind that there might also be other, undocumented functions.
 ## safeStrategy(String...): ScriptStrategy
-Evaluates a given minebot command and returns the stategy that it would result it. This strategy is added with some safeguards according to the settings.
+Evaluates a given minebot command and returns the strategy that it would result it. This strategy is added with some safeguards according to the settings.
 
 ## strategy(String...): ScriptStrategy
 This gives you the single strategy that command would result in. For mining this would be the mine strategy, without any protective strategies.
@@ -32,10 +34,48 @@ Stacks multiple strategies. The first one is the most important one, and so on.
 Starts executing the strategy. Your script will pause until the strategy is done.
 
 ## doNothing()
-Continue the game. Call this every time you accessed some minescript functions and you want the player to keep playing. This will let the gameloop continue to run. Mind that your next minescript call is delayed until the next game tick and will then pause the game loop again.
+Continue the game. Call this every time you accessed some minescript functions and you want the player to keep playing. This will let the game loop continue to run. Mind that your next minescript call is delayed until the next game tick and will then pause the game loop again.
 
 ## serverCommand(String)
-Send a command to the server. This will also let the game loop continue.
+Send a command or a chat message to the server as if the user typed it. This will also let the game loop continue.
+
+## displayChat(String)
+Display a message in the (local) player chat.
 
 ## setDescription(String)
 Sets the description that is displayed in the top right hand corner of the screen.
+
+## getCurrentTime(): int
+Gets the current time of day. 0 <= time < 24000.
+
+## getExperienceLevel(): int
+Gets the experience level (the green number at the bottom of the screen)
+
+## isAlive(): bool
+Checks whether the player is still living. Returns false when the respawn screen is shown.
+
+## getPlayerPosition(): Pos
+Returns a position object for the player position.
+
+## getEntities(class, range): FoundEntity[]
+Returns an array of entities with the given class in the given range (rectangular). Use the full class path as class (net.minecraft...)
+
+# Found entity objects (FoundEntity)
+There is no direct entity 
+## getPos(): Pos
+Get the position of the entity.
+
+## getType()
+Gets the class of the entity.
+
+## getTypeName()
+Gets the simple class name of the entity.
+
+# Position Objects (Pos)
+For other methods, see the javadoc to Pos. All methods can be called from Javascript.
+## x, y, z
+A position object has the read only properties x, y, z (all int) that define the cube that position is in:
+[x, x+1) x [y, y+1) x [z, z+1)
+## distance(Pos): double
+Computes the distance between the centers of two Pos objects.
+
