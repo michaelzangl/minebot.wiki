@@ -1,11 +1,11 @@
 With /minebot js, a custom javascript file can be executed. This is the documentation of this feature.
 
 # Basic principle
-The javascript file is executed independently from the main game loop. That means that you could compute pi and the game would still continue to run as normal. But as soon as you want to influence the game state, the game is paused for it, so that you do not need to care about that. The game stays paused and you can do whatever, like scanning for entities, but you need to call a resume operation after you are finished so that the game may continue.
+The Javascript file is executed independently from the main game loop. That means that you could compute pi and the game would still continue to run as normal. But as soon as you want to influence the game state, the game is paused for it, so that you do not need to care about that. The game stays paused and you can do whatever, like scanning for entities, but you need to call a resume operation after you are finished so that the game may continue.
 
-Mind that you can freeze Minecraft by adding an infinite loop to your javascript.
+Mind that you can freeze Minecraft by adding an infinite loop to your Javascript.
 
-You can 
+Please only use the Javascript API as intended. If you break this and e.g. access Minecraft methods while the game loop is not paused, you might end up having big problems.
 
 # Events
 Still to decide how this is done. Events that should be handled:
