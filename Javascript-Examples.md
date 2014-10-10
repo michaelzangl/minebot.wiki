@@ -15,7 +15,7 @@ A teleport to home wrapper.
       wait(2);
     }
 
-If you want to get sure that you really teleported away. Good if you want to send your bot mining and do not want it to destroy your home. Mind that it will trigger a false alert if you are already at the right point.
+If you want to get sure that you really teleported away. Good if you want to send your bot mining and do not want it to destroy your home. Mind that it will trigger a false alert if you are already at the right point. This function pauses the game loop on exit.
 
     function awayToHome(name) {
       var pos = minescript.getPlayerPosition();
