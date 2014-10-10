@@ -2,11 +2,13 @@ Here are some Javascript examples, to show you how some tasks can be done.
 
 ## Utility methods
 The same as a good old linux sleep(time). Pauses your bot some seconds.
+
     function wait(time) {
       minescript.doStrategy(minescript.strategy("minebot", "pause", (time * 1) + ""));
     }
 
 A teleport to home wrapper.
+
     function home(name) {
       minescript.serverCommand("/home " + name);
       // Wait 2 seconds because the server might take some time...
@@ -14,6 +16,7 @@ A teleport to home wrapper.
     }
 
 If you want to get sure that you really teleported away. Good if you want to send your bot mining and do not want it to destroy your home. Mind that it will trigger a false alert if you are already at the right point.
+
     function awayToHome(name) {
       var pos = minescript.getPlayerPosition();
       home(name);
@@ -22,6 +25,7 @@ If you want to get sure that you really teleported away. Good if you want to sen
     }
 
 ## TODO: Walk
+
     function goTowards(x, z) {
       minescript.doStrategy(minescript.strategy("minebot", "move", "towards", x + "", z + ""));
     }
