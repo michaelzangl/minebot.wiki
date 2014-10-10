@@ -4,7 +4,10 @@ Here are some Javascript examples, to show you how some tasks can be done.
     var colors = {};
     var totalSheep = 0;
     minescript.getEntities(net.minecraft.entity.passive.EntitySheep.class, 50).forEach(function(sheep) {
-      sheep.getColor() in colors ? colors[sheep.getColor()]++ : colors[sheep.getColor()] = 1;
+      if (sheep.getColor() in colors)
+        colors[sheep.getColor()]++;
+      else
+        colors[sheep.getColor()] = 1;
       totalSheep++;
     });
     for (color in colors) {
