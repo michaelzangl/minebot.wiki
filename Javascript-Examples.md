@@ -5,6 +5,42 @@ Put them in a text file, then run:
 or on windows:
     /minebot js C:\path\to\file.txt
 
+## You don't know javascript?
+
+Simply put the simple script lines in a file in the order you want them. If you want to loop indefinitely, use this:
+
+    while (true) {
+    // Replace this with the commands you want.
+    }
+
+## Simple script (lines)
+
+Mine
+    minescript.doStrategy(minescript.strategy("minebot", "mine"));
+Mine iron ore
+    minescript.doStrategy(minescript.strategy("minebot", "mine", "iron_ore"));
+
+Tunnel for 100 Blocks
+    minescript.doStrategy(minescript.strategy("minebot", "tunnel", "100"));
+
+Walk to a given position (x, z)
+    minescript.doStrategy(minescript.strategyWalkTowards(250, 110));
+
+Align to grid:
+    minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayerPosition().getX(), minescript.getPlayerPosition().getZ()));
+
+Walk 10 Blocks in x direction:
+    minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayerPosition().getX() + 10, minescript.getPlayerPosition().getZ()));
+
+Do multiple things at once: eat when hungry, lumberjack any tree in range and replant it, collect items, harvest/replant any crops and feed cows as long as there are fedable cows nearby, in that order (Hint: There might be times in which none of this is possible, you should put this in a while loop to avoid the bot to stop.)
+    minescript.doStrategy(minescript.stack(
+      minescript.strategy("minebot", "eat"),
+      minescript.strategy("minebot", "lumberjack", "replant"),
+      minescript.strategy("minebot", "kill", "0"),
+      minescript.strategy("minebot", "plant"),
+      minescript.strategy("minebot", "feed", "cow")
+    ));
+
 ## Utility functions
 The same as a good old linux sleep(time). Pauses your bot some seconds.
 
