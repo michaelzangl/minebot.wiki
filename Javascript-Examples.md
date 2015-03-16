@@ -42,6 +42,7 @@ Walk 10 Blocks in x direction:
     minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayerPosition().getX() + 10, minescript.getPlayerPosition().getZ()));
 
 Do multiple things at once: eat when hungry, lumberjack any tree in range and replant it, collect items, harvest/replant any crops and feed cows as long as there are fedable cows nearby, in that order (Hint: There might be times in which none of this is possible, you should put this in a while loop to avoid the bot to stop.)
+
     minescript.doStrategy(minescript.stack(
       minescript.strategy("minebot", "eat"),
       minescript.strategy("minebot", "lumberjack", "replant"),
