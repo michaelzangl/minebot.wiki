@@ -1,5 +1,10 @@
 Here are some Javascript examples, to show you how some tasks can be done.
 
+Put them in a text file, then run:
+    /minebot js /path/to/file
+or on windows:
+    /minebot js C:\path\to\file.txt
+
 ## Utility functions
 The same as a good old linux sleep(time). Pauses your bot some seconds.
 
