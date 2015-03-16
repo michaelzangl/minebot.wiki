@@ -16,20 +16,29 @@ Simply put the simple script lines in a file in the order you want them. If you 
 ## Simple script (lines)
 
 Mine
+
     minescript.doStrategy(minescript.strategy("minebot", "mine"));
+
 Mine iron ore
+
     minescript.doStrategy(minescript.strategy("minebot", "mine", "iron_ore"));
 
-Tunnel for 100 Blocks
+Tunnel for 100 Blocks in the direction you are looking
+
     minescript.doStrategy(minescript.strategy("minebot", "tunnel", "100"));
 
+Of course this works with any other command the bot understands (minebot + minebuild).
+
 Walk to a given position (x, z)
+
     minescript.doStrategy(minescript.strategyWalkTowards(250, 110));
 
 Align to grid:
+
     minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayerPosition().getX(), minescript.getPlayerPosition().getZ()));
 
 Walk 10 Blocks in x direction:
+
     minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayerPosition().getX() + 10, minescript.getPlayerPosition().getZ()));
 
 Do multiple things at once: eat when hungry, lumberjack any tree in range and replant it, collect items, harvest/replant any crops and feed cows as long as there are fedable cows nearby, in that order (Hint: There might be times in which none of this is possible, you should put this in a while loop to avoid the bot to stop.)
