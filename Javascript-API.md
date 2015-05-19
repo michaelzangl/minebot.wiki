@@ -24,10 +24,10 @@ All commands are accessible using the minescript-Object. You can use a with-Stat
 ## safeStrategy(String...): ScriptStrategy
 Evaluates a given minebot command and returns the strategy that it would result it. This strategy is added with some safeguards according to the settings.
 
-## strategy(String...): ScriptStrategy
-This gives you the single strategy that command would result in. For mining this would be the mine strategy, without any protective strategies.
+## strategy(String, String[]): ScriptStrategy
+This gives you the single strategy that command would result in. For mining this would be the mine strategy, without any protective strategies. The mine command would look like: strategy("minebot", ["mine", "coal_ore"]);
 
-## stack(ScriptStrategy...): ScriptStrategy
+## stack(ScriptStrategy, String[]): ScriptStrategy
 Stacks multiple strategies. The first one is the most important one, and so on. 
 
 ## doStrategy(ScriptStrategy)
