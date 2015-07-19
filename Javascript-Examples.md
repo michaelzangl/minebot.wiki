@@ -85,13 +85,6 @@ Respawn if required (just in case you were killed...):
       home("my-work-home");
     }
 
-## TODO: Walk
-
-    function goTowards(x, z) {
-      minescript.doStrategy(minescript.strategy(
-          "minebot", "move", "towards", x + "", z + ""));
-    }
-
 ## List sheep colors
 This advanced example shows how to list all sheep in range and then kill them in a way that leaves 20 sheep per color.
 
