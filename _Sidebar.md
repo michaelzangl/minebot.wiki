@@ -1,6 +1,4 @@
-**[Getting started](https://github.com/michaelzangl/minebot/wiki/Minebot)**
-* ~~[Getting wood and food](#)~~
-* ~~[Mining](#)~~
+**[Getting started](https://github.com/michaelzangl/minebot/wiki/Getting-started)**
 
 **Farming**
 * [Food](https://github.com/michaelzangl/minebot/wiki/Food-farming)
