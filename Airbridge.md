@@ -37,3 +37,7 @@ Stand on the bridge. Look at the direction you want to go. Now enter:
 ```
 
 The bot will walk 1500 meters. It will check the bridge for damage and repair it using half slabs if it can. It will stop at that position.
+
+## See also
+
+The way-command will build a nicer bridge (with torches and a wall)
