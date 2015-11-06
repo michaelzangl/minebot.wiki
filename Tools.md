@@ -42,9 +42,9 @@ Default config
   },
   "unbreaking_present&matches": {
     "default": 1.01
-  }
+  },
   "silk_touch": {
-    "default" : 1.0
+    "default" : 1.0,
     "values": { 
       "minecraft:dirt" : [1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     }
