@@ -13,16 +13,16 @@ Properties of the tool include:
 | is_enchanted | The tool is enchanted. We give those tools a factor of .95 to prefer unenchanted tools.|
 | depleted | The tool has a damage value of 1 and might be destroyed on the next use.|
 | efficiency_present | Applied once if efficiency is present. Only for right tools.|
-| efficiency* | Applied for each efficiency level. Only for right tools.|
+| efficiency¹ | Applied for each efficiency level. Only for right tools.|
 | silk_touch | |
 | unbreaking_present | |
-| unbreaking* | |
+| unbreaking¹ | |
 | fortune_present | |
-| fortune* | |
+| fortune¹ | |
 
 Properties can be given in any boolean formula. We can use depleted&is_enchanted to rate enchanted tools down when they are depleted.
 
-* May not be used in boolean formulas.
+¹ If not used in a boolean formula, the value will be applied as many times as the enchantment has levels.
 
 Default config
 ```JSON
