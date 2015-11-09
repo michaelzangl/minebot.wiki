@@ -30,8 +30,8 @@ Default config
   "takes_damage": { "default" : 0.99 },
   "matches": { "default" : 2 },
   "is_enchanted": { "default" : 0.99 },
-  "depleted&is_enchanted": { "default" : 0.5},
-  "fortune": { "default" : 0.95,
+  "depleted&is_enchanted": { "default" : 0.2},
+  "fortune&matches": { "default" : 0.95,
     "values": { 
       "minecraft:emerald_ore" : 2,
       "minecraft:diamond_ore" : 2,
@@ -40,12 +40,13 @@ Default config
       "minecraft:redstone_ore" : 1.5,
     }
   },
-  "unbreaking_present&matches": {
+  "unbreaking&matches": {
     "default": 1.01
   },
   "silk_touch": {
     "default" : 1.0,
-    "values": { 
+    "values": {
+      "minecraft:monster_egg" : 100,
       "minecraft:dirt" : [1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     }
   }
