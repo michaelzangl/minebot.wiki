@@ -24,31 +24,67 @@ Properties can be given in any boolean formula. We can use depleted&is_enchanted
 
 ¹ If not used in a boolean formula, the value will be applied as many times as the enchantment has levels.
 
-Default config
+You can edit the settings file using `/minebot settings edit`. Feel free to add your own rules. Here are some notes on the [default rules](https://github.com/michaelzangl/minebot/blob/master/Minebot/resources/net/famzangl/minecraft/minebot/ai/tools/tools.json).
 ```JSON
 {
-  "takes_damage": { "default" : 0.99 },
-  "matches": { "default" : 2 },
-  "is_enchanted": { "default" : 0.99 },
-  "depleted&is_enchanted": { "default" : 0.2},
-  "fortune&matches": { "default" : 0.95,
+  "takes_damage": { "defaultValue" : 0.99 },
+```
+If we have the choice beween using a normal item and a tool that would take damage, we take that normal item. So we do not use the axe to mine a stone but use the hand instead.
+```JSON
+  "matches": {
+    "defaultValue" : 2,
+    "values": { 
+      "minecraft:leaves" : 0.99,
+      "minecraft:leaves2" : 0.99
+    }
+  },
+```
+If we have a matching tool we use that tool. For leaves, we do not use the matching tool. This assumes that you hold a sword in your hand and do not want it to be used.
+```JSON
+  "is_enchanted": { "defaultValue" : 0.9 },
+```
+Enchanted tools are not used by default. They only get used if we have an advantage from using them (see below).
+```JSON
+  "depleted&is_enchanted": { "defaultValue" : 0.1 },
+```
+An enchanted tool that is depleted (durability is 1) is not used.
+```JSON
+  "matches&fortune": {
+    "defaultValue" : 0.95,
     "values": { 
       "minecraft:emerald_ore" : 2,
       "minecraft:diamond_ore" : 2,
       "minecraft:quartz_ore" : 2,
       "minecraft:coal_ore" : 1.5,
-      "minecraft:redstone_ore" : 1.5,
+      "minecraft:redstone_ore" : 1.5
     }
   },
+```
+Fortune tools are only used for ores. Mind that we do not use `fortune_present` but use the plain `fortune` here. This means that for a Fortune III pickaxe and diamond ore, we get a factor of 2³=8.
+```JSON
   "unbreaking&matches": {
-    "default": 1.01
+    "defaultValue": 1.01
   },
+```
+We slightly prefer unbreaking tools.
+```JSON
   "silk_touch": {
-    "default" : 1.0,
+    "defaultValue": 1.0,
     "values": {
-      "minecraft:monster_egg" : 100,
-      "minecraft:dirt" : [1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      "minecraft:monster_egg": 100.0
+    }
+  },
+```
+For monster eggs, we force a use of silk touch to avoid siverfish spawning. Mind that easter eggs are normally not destroyed, you need to add it to the list of destroyable blocks for mining so that it gets destroyed.
+```JSON
+  "silk_touch&matches": {
+    "defaultValue" : 1.0,
+    "values": { 
+      "minecraft:dirt" : [1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
     }
   }
+```
+We use silk touch for special dirt.
+```JSON
 }
 ```
