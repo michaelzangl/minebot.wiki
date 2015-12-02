@@ -5,6 +5,8 @@ Ensure that dirt and water are at the right places. Construct a barrier around t
 
 ![](https://github.com/michaelzangl/minebot/raw/master/doc-files/plant-field.png)
 
+Note that you do only need to place dirt or grass, the bot will use the hoe for you. You also do not have any constraints on the shape of the field, the bot has a good path finding capable of handling a 200x200 block area.
+
 ## Planting the field.
 
 Now stand on the farm, hold some seeds and a hoe. Then type:
