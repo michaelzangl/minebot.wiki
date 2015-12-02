@@ -22,7 +22,7 @@ Properties of the tool include:
 
 Properties can be given in any boolean formula. We can use depleted&is_enchanted to rate enchanted tools down when they are depleted.
 
-¹ If not used in a boolean formula, the value will be applied as many times as the enchantment has levels.
+¹ When used in a boolean formula, the value will be applied as many times as the enchantment has levels.
 
 You can edit the settings file using `/minebot settings edit`. Feel free to add your own rules. Here are some notes on the [default rules](https://github.com/michaelzangl/minebot/blob/master/Minebot/resources/net/famzangl/minecraft/minebot/ai/tools/tools.json).
 ```JSON
