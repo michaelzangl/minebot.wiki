@@ -3,7 +3,7 @@
 **Farming**
 * [Food](https://github.com/michaelzangl/minebot/wiki/Food-farming)
 * [Animals](https://github.com/michaelzangl/minebot/wiki/Animal-farming)
-* ~~[Wood](#)~~
+* [Wood](https://github.com/michaelzangl/minebot/wiki/Wood-farming)
 
 **Building**
 * ~~[Quick start guide](#)~~
@@ -11,5 +11,6 @@
 * ~~[Build script examples](#)~~
 
 **Scripting Minebot**
+* [Plain files](https://github.com/michaelzangl/minebot/wiki/Run)
 * [Javascript API](https://github.com/michaelzangl/minebot/wiki/Javascript-API)
 * [Javascript Examples](https://github.com/michaelzangl/minebot/wiki/Javascript-Examples)
