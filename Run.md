@@ -1,3 +1,15 @@
+Run the files using
+
+```Python
+/minebot run <filename>
+```
+
+```Python
+/minebuild load <filename>
+```
+
+Both commands will do the same. They just use a different default directory for relative file names.
+
 # Syntax
 
 Simply write a plain text file. Put one minebot command in each line. The commands are entered in the cnat line, so you can also mix in server commands or even chat messages.
