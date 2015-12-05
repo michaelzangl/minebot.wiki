@@ -41,7 +41,7 @@ You see the true power of this when using javascript. You can even construct you
 
 ```JavaScript
 var arr = [{slotIndex:0,amount:64,itemId:391,damageValue:-1}];
-for (int i = 1; i < 9; i++) {
+for (var i = 1; i < 9; i++) {
   arr.push({slotIndex:i,amount:64,itemId:5,damageValue:1}); // 5:1: spurce planks
 }
 
