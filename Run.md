@@ -24,6 +24,7 @@ Commands after the repeat statement will be repeated in an infinite loop.
 Comment lines start with a `#`
 
 # Examples
+## Simple strip mining
 ```Python
 # Dig a 1x2 tunnel. Whenever you find ores, mine them. This is a good strip mining script on a orebfuscated server.
 repeat:
@@ -33,6 +34,19 @@ stack:
 stack end
 ```
 
+## Plant and sell
+```Python
+# Plant. Sell whenever your inventory is full
+repeat:
+stack:
+/minebot stop on fullinv
+/minebot plant
+stack end
+
+/sell all
+```
+
+## Strip mining that brings you back ores.
 ```Python
 # Mine and bring the resulting ores home. Then mine again.
 repeat:
@@ -52,6 +66,7 @@ repeat:
 
 stack:
 /minebot stop after 300
+/minebot stop on fullinv
 /minebot stop on death
 /minebot mine
 stack end
