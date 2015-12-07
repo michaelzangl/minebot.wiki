@@ -43,6 +43,8 @@ stack:
 /minebot plant
 stack end
 
+# Adjust this to whatever your server requires.
+# You can also add a /minebot craft ... or a /minebot store
 /sell all
 ```
 
