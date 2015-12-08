@@ -1,93 +1,122 @@
 Here are some Javascript examples, to show you how some tasks can be done.
 
 Put them in a text file, then run:
-    /minebot js /path/to/file
+```
+/minebot js /path/to/file
+```
 or on windows:
-    /minebot js C:\path\to\file.txt
+```
+/minebot js C:\path\to\file.txt
+```
 
 ## You don't know javascript?
 
 Simply put the simple script lines in a file in the order you want them. If you want to loop indefinitely, use this:
 
+```Javascript
     while (true) {
     // Replace this with the commands you want.
     }
+```
 
 ## Simple script (lines)
 
 Mine
 
+```Javascript
     minescript.doStrategy(minescript.strategy("minebot", "mine"));
+```
 
 Mine iron ore
 
+```Javascript
     minescript.doStrategy(minescript.strategy("minebot", "mine", "iron_ore"));
+```
 
 Tunnel for 100 Blocks in the direction you are looking
 
+```Javascript
     minescript.doStrategy(minescript.strategy("minebot", "tunnel", "100"));
+```
 
 Of course this works with any other command the bot understands (minebot + minebuild).
 
 Walk to a given position (x, z)
 
-    minescript.doStrategy(minescript.strategyWalkTowards(250, 110));
+```Javascript
+minescript.doStrategy(minescript.strategyWalkTowards(250, 110));
+```
 
 Align to grid:
 
-    minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayer().x, minescript.getPlayer().z));
-
+```Javascript
+minescript.doStrategy(minescript.strategyWalkTowards(
+       Math.round(minescript.getPlayer().x),
+       Math.round(minescript.getPlayer().z)));
+```
 Walk 10 Blocks in x direction:
 
-    minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayer().x + 10, minescript.getPlayer().z));
-
+```Javascript
+minescript.doStrategy(minescript.strategyWalkTowards(minescript.getPlayer().x + 10, minescript.getPlayer().z));
+```
 Do multiple things at once: eat when hungry, lumberjack any tree in range and replant it, collect items, harvest/replant any crops and feed cows as long as there are fedable cows nearby, in that order (Hint: There might be times in which none of this is possible, you should put this in a while loop to avoid the bot to stop.)
 
-    minescript.doStrategy(minescript.stack(
+```Javascript
+minescript.doStrategy(minescript.stack(
       minescript.strategy("minebot", "eat"),
       minescript.strategy("minebot", "lumberjack", "replant"),
       minescript.strategy("minebot", "kill", "0"),
       minescript.strategy("minebot", "plant"),
       minescript.strategy("minebot", "feed", "cow")
-    ));
+));
+```
 
 ## Utility functions
 The same as a good old linux sleep(time). Pauses your bot some seconds.
 
+```Javascript
     function pause(time) {
       minescript.doStrategy(minescript.strategy(
           "minebot", "pause", (time * 1) + ""));
     }
+```
 
 A teleport to home wrapper.
 
+```Javascript
     function home(name) {
       minescript.serverCommand("/home " + name);
       // Wait 2 seconds because the server might take some time...
       pause(2);
     }
+```
 
 If you want to get sure that you really teleported away. Good if you want to send your bot mining and do not want it to destroy your home. Mind that it will trigger a false alert if you are already at the right point. This function pauses the game loop on exit.
 
+```Javascript
     function awayToHome(name) {
       var pos = minescript.getPlayerPosition();
       home(name);
       if (pos.distance(minescript.getPlayerPosition()) < 100)
         throw "Distance to old position too small."
     }
+```
 
 Respawn if required (just in case you were killed...):
 
+```Javascript
     if (!minescript.isAlive()) {
       minescript.doStrategy(minescript.strategy(
            "minebot", "respawn"));
       pause(1);
       home("my-work-home");
     }
+```
 
 ## List sheep colors
 This advanced example shows how to list all sheep in range and then kill them in a way that leaves 20 sheep per color.
 
+```Javascript
 	var colors = {};
 	var totalSheep = 0;
 	var sheepToLeave = 20; // Total of 320 sheep. Brings you to level 30 by feeding once.
@@ -120,3 +149,4 @@ This advanced example shows how to list all sheep in range and then kill them in
 	      minescript.strategy("minebot", "kill", "sheep", color, toKill + "")));
 	  }
 	}
+```
