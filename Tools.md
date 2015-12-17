@@ -12,13 +12,27 @@ Properties of the tool include:
 | matches | Tool matches the material. |
 | is_enchanted | The tool is enchanted. We give those tools a factor of .95 to prefer unenchanted tools.|
 | depleted | The tool has a damage value of 1 and might be destroyed on the next use.|
-| efficiency_present | Applied once if efficiency is present. Only for right tools.|
-| efficiency¹ | Applied for each efficiency level. Only for right tools.|
+| efficiency_present | Applied once if efficiency is present. Only for matching tools.|
+| efficiency¹ | Applied for each efficiency level. Only for matching tools.|
 | silk_touch | |
 | unbreaking_present | |
 | unbreaking¹ | |
 | fortune_present | |
 | fortune¹ | |
+| hand | The empty hand |
+| wood | Tool is made out of wood |
+| stone | Tool is made out of stone |
+| gold | Tool is made out of gold |
+| iron | Tool is made out of iron |
+| diamond | Tool is made out of diamond |
+| sword |  |
+| axe |  |
+| pickaxe |  |
+| shovel |  |
+| fishingrod |  |
+| bow |  |
+| hoe |  |
+| shears |  |
 
 Properties can be given in any boolean formula. We can use depleted&is_enchanted to rate enchanted tools down when they are depleted.
 
