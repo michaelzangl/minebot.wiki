@@ -14,29 +14,37 @@ or on windows:
 Simply put the simple script lines in a file in the order you want them. If you want to loop indefinitely, use this:
 
 ```Javascript
-    while (true) {
-    // Replace this with the commands you want.
-    }
+while (true) {
+    // Replace this with the commands you want to be repeated
+}
 ```
+
+You can also loop 10 times. The variable index is the loop counter. If you have multiple loops, use a counter for each loop.
+```Javascript
+for (var index = 0; index < 10; index++) {
+    // Replace this with the commands you want to be repeated
+}
+```
+
 
 ## Simple script (lines)
 
 Mine
 
 ```Javascript
-    minescript.doStrategy(minescript.strategy("minebot", "mine"));
+minescript.doStrategy(minescript.strategy("minebot", "mine"));
 ```
 
 Mine iron ore
 
 ```Javascript
-    minescript.doStrategy(minescript.strategy("minebot", "mine", "iron_ore"));
+minescript.doStrategy(minescript.strategy("minebot", "mine", "iron_ore"));
 ```
 
 Tunnel for 100 Blocks in the direction you are looking
 
 ```Javascript
-    minescript.doStrategy(minescript.strategy("minebot", "tunnel", "100"));
+minescript.doStrategy(minescript.strategy("minebot", "tunnel", "100"));
 ```
 
 Of course this works with any other command the bot understands (minebot + minebuild).
@@ -72,36 +80,47 @@ minescript.doStrategy(minescript.stack(
 ```
 
 ## Utility functions
-The same as a good old linux sleep(time). Pauses your bot some seconds.
+Copy these functions to the top of your file if you want to use them.
 
 ```Javascript
-    function pause(time) {
-      minescript.doStrategy(minescript.strategy(
+// The same as a good old linux sleep(time). Pauses your bot 'time' seconds.
+function pause(time) {
+  minescript.doStrategy(minescript.strategy(
           "minebot", "pause", (time * 1) + ""));
-    }
+}
 ```
 
-A teleport to home wrapper.
-
 ```Javascript
-    function home(name) {
-      minescript.serverCommand("/home " + name);
-      // Wait 2 seconds because the server might take some time...
-      pause(2);
-    }
+// Teleports home.
+function home(name) {
+  minescript.serverCommand("/home " + name);
+  // Wait 2 seconds. Increase this if your server is slower.
+  pause(2);
+}
 ```
 
 If you want to get sure that you really teleported away. Good if you want to send your bot mining and do not want it to destroy your home. Mind that it will trigger a false alert if you are already at the right point. This function pauses the game loop on exit.
 
 ```Javascript
-    function awayToHome(name) {
-      var pos = minescript.getPlayerPosition();
-      home(name);
-      if (pos.distance(minescript.getPlayerPosition()) < 100)
-        throw "Distance to old position too small."
-    }
+function awayToHome(name) {
+  var pos = minescript.getPlayer();
+  home(name);
+  if (pos.distance(minescript.getPlayer()) < 100) {
+    throw "Distance to old position too small."
+  }
+}
 ```
 
+```Javascript
+// Adjust this to your base center position.
+var BASE_X = 1200.5;
+var BASE_Z = -1199.5;
+
+// Goes to a position relative to your base.
+function gotoRelative(x, z) {
+  minescript.doStrategy(minescript.strategyWalkTowards(BASE_X + x, BASE_Z + z));
+}
+```
 Respawn if required (just in case you were killed...):
 
 ```Javascript
