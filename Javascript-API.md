@@ -98,13 +98,18 @@ Gets the class of the entity.
 ## getTypeName()
 Gets the simple class name of the entity.
 
-# Position Objects (Pos)
+# Position Objects (EntityPos, FoundEntity)
 For other methods, see the javadoc to Pos. All methods can be called from Javascript.
 ## x, y, z
-A position object has the read only properties x, y, z (all int) that define the cube that position is in:
-[x, x+1) x [y, y+1) x [z, z+1)
-## distance(Pos): double
-Computes the distance between the centers of two Pos objects.
+The position of the entity.
+## motionX, motionY, motionZ
+The speed vector of the entity.
+## speed
+The absolute speed of the entity
+## distance(other): double
+Computes the distance between the centers of two entities.
+## distance(x, y, z): double
+Compute the distance to that position.
 
 # Chat messages (ChatMessage)
 ## time
