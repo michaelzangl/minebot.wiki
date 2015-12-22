@@ -210,6 +210,35 @@ function stopOnChatMessage() {
 			return stopReceived;
 		}, false, "Stop when moving down.");
 }
+
+// This is what I use on my tree farm.
+// It is a farm that has 2x2 trees on it with some space in between.
+// This stops whenever the inventory is nearly full but only if we are outside a tree.
+function stopTreeFarming() {
+	var lastInTree = null;
+	// Adjust this
+	var treeFramFloorY = 30;
+	return generateStopStrategy(function(h) {
+		if (minescript.getPlayer().y > treeFramFloorY + .5) {
+			lastInTree = minescript.getPlayer();
+			minescript.setDescription("Inside tree");
+			return false;
+		}
+		var freeSlots = 0;
+		var inv = minescript.getInventory();
+		for (var i = 0; i < 36; i++) {
+			if (inv.getSlot(i).isEmpty()) {
+				freeSlots++;
+			}
+		}
+		var awayFromTree = lastInTree
+		    && (Math.abs(lastInTree.x - minescript.getPlayer().x) > 3
+		    ||  Math.abs(lastInTree.z - minescript.getPlayer().z) > 3);
+		
+		minescript.setDescription(awayFromTree ? "Walking" : "Close to tree");
+		return freeSlots < 4 && awayFromTree;
+	}, true, "Stop outside of tree.");
+}
 ```
 
 Examples on how to use these:
@@ -227,12 +256,26 @@ function stopWhenBelow(minY) {
 minescript.doStrategy(minescript.stack(
 		stopWhenFallenDown(),
 		minescript.strategy("minebot", "walk", 0, 0)));
+```
 
 
+```Javascript
 // Fish until our friend tells us to stop.
 minescript.doStrategy(minescript.stack(
 		stopOnChatMessage(),
 		minescript.strategy("minebot", "fish")));
+
+```
+
+```Javascript
+minescript.doStrategy(minescript.stack(
+		// There is water below my tree farm and we somehow fell down.
+		stopWhenBelow(30 - 0.1),
+		stopTreeFarming(),
+		minescript.strategy("minebot", "stop", "on", "death"),
+		minescript.strategy("minebot", "eat"),
+		minescript.strategy("minebot", "lumberjack", "replant")));
+}
 ```
 
 ## List sheep colors
