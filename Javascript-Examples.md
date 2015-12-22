@@ -132,6 +132,109 @@ Respawn if required (just in case you were killed...):
     }
 ```
 
+## Scanning the chat
+
+```Javascript
+// This simple script displays all chat messages with format codes.
+// This is good if you want to see the format codes your server uses.
+
+var messageCount = minescript.getChatMessages().length;
+
+while (true) {
+	minescript.doNothing();
+	var messages = minescript.getChatMessages();
+	for (; messageCount < messages.length; messageCount++) {
+		// replace § by % so that it gets printed.
+		minescript.displayChat(messageCount + ": " + messages[messageCount].textFormatted.replace(/\u00a7/g, "%"))
+		// You can do something useful here, like reacting on chat messages.
+	}
+}
+```
+
+## Custom strategies
+
+You need to use the nashorn JS engine (Java 8 or above) for this to work. All current java versions should be fine.
+
+
+### Custom stop condition.
+
+You can extend the stop strategy to stop on custom conditions
+```Javascript
+
+function generateStopStrategy(whenToStop, force, description) {
+	var StopOnConditionStrategy = Java.type("net.famzangl.minecraft.minebot.ai.strategy.StopOnConditionStrategy");
+	var StopCondition = Java.type("net.famzangl.minecraft.minebot.ai.strategy.StopOnConditionStrategy$StopCondition");
+	var cond = Java.extend(StopCondition, {
+		shouldStop: whenToStop
+	});
+	return new StopOnConditionStrategy(new cond(), force, description);
+}
+
+function stopWhenFallenDown() {
+	// This stops as soon as we moved downwards.
+	var oldY = -1;
+	var movedDown = false;
+	return generateStopStrategy(function(h) {
+			var player = minescript.getPlayer();
+			movedDown |= player.y < oldY - .000001;
+			oldY = player.y;
+			return movedDown;
+		}, true, "Stop when moving down.");
+}
+
+function stopOnChatMessage() {
+	// This should work with the essentials /msg command
+	// This matches messages sent from myUserName containing stop.
+	// You can replace \u00a7 with § but make sure to change the encoding to UTF-8 in 
+	// your text editor (should only be a problem for windows users)
+	var re = /^\u00a76\[\u00a7c(myUserName)\u00a76 -> \u00a7c(me)\u00a76] \u00a7r.*stop.*$/;
+
+	// Alternatives to this regexp:
+	//   Match server shutting down:
+	//      /^\u00a76.*shut.*down/
+	//              ^ Replace this with the color code your server uses.
+	//   Stop as soon as that person is mentioned (join message, ...)
+	//      /supUserName/
+
+
+	// we ignore old messages
+	var messageCount = minescript.getChatMessages().length;
+	// we should not just return false once, so we need to store the status.
+	var stopReceived = false;
+	return generateStopStrategy(function(h) {
+			var messages = minescript.getChatMessages();
+			// this goes through all new messages
+			for (; messageCount < messages.length; messageCount++) {
+				stopReceived |= (messages[messageCount].textFormatted + "").matches(re);
+			}
+			return stopReceived;
+		}, false, "Stop when moving down.");
+}
+```
+
+Examples on how to use these:
+```Javascript
+function stopWhenBelow(minY) {
+	return generateStopStrategy(function(h) {
+			var player = minescript.getPlayer();
+			return player.y < minY;
+		}, true, "Stop when moving down.");
+}
+```
+
+```Javascript
+// Walk and stop as soon as we fell down.
+minescript.doStrategy(minescript.stack(
+		stopWhenFallenDown(),
+		minescript.strategy("minebot", "walk", 0, 0)));
+
+
+// Fish until our friend tells us to stop.
+minescript.doStrategy(minescript.stack(
+		stopOnChatMessage(),
+		minescript.strategy("minebot", "fish")));
+```
+
 ## List sheep colors
 This advanced example shows how to list all sheep in range and then kill them in a way that leaves 20 sheep per color.
 
