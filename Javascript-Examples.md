@@ -239,10 +239,7 @@ function stopTreeFarming() {
 		return freeSlots < 4 && awayFromTree;
 	}, true, "Stop outside of tree.");
 }
-```
 
-Examples on how to use these:
-```Javascript
 function stopWhenBelow(minY) {
 	return generateStopStrategy(function(h) {
 			var player = minescript.getPlayer();
@@ -251,6 +248,7 @@ function stopWhenBelow(minY) {
 }
 ```
 
+Examples on how to use these:
 ```Javascript
 // Walk and stop as soon as we fell down.
 minescript.doStrategy(minescript.stack(
@@ -268,6 +266,7 @@ minescript.doStrategy(minescript.stack(
 ```
 
 ```Javascript
+// 2x2 tree farming
 minescript.doStrategy(minescript.stack(
 		// There is water below my tree farm and we somehow fell down.
 		stopWhenBelow(30 - 0.1),
