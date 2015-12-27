@@ -277,6 +277,63 @@ minescript.doStrategy(minescript.stack(
 }
 ```
 
+### Interact with the world
+Using the RunOneTickStrategy, we can tell the bot what to do in that game tick. You get primitive access to the AIHelper. It allows you to do things like facing a block/position, clicking or overriding movement for one single game tick.
+
+```javascript
+// runFunc: A function receiving the AI helper. It is executed for one game tick as soon as the strategy is activated.
+function generateRunOnceStarategy(runFunc) {
+	var runFunc = runFunc;
+	var RunOneTickStrategy = Java.type("net.famzangl.minecraft.minebot.ai.strategy.RunOneTickStrategy");
+	var myRunOnce = Java.extend(RunOneTickStrategy, {
+		singleRun: function(h) {
+			runFunc(h);
+		}
+	});
+	return new myRunOnce();
+}
+
+// Presses the right mouse button.
+function doRightClick() {
+	function doRightClickHandler(aiHelper) {
+		aiHelper.overrideUseItem();
+	}
+
+	minescript.doStrategy(minescript.strategy("minebot", "pause", "1"));
+	minescript.doStrategy(generateRunOnceStarategy(doRightClickHandler));
+	minescript.doStrategy(minescript.strategy("minebot", "pause", "1"));
+}
+
+function doSneakRightClick() {
+	function doRightClickHandler(aiHelper) {
+		aiHelper.overrideSneak();
+		aiHelper.overrideUseItem();
+	}
+	function doSneakHandler(aiHelper) {
+		aiHelper.overrideSneak();
+	}
+	
+	// When stacking run once strategies, the topmost one that has not run 
+	// is executed on every game tick.
+	// Do not use multiple minescript.doStrategy for this since your script may
+	// lag. Stacking strategies is gaueanteed to be in sync with the game ticks.
+	var s = [];
+	for (var i = 0; i < 5; i++) {
+		s.push(generateRunOnceStarategy(doSneakHandler))
+	}
+	s.push(generateRunOnceStarategy(doRightClickHandler))
+	for (var i = 0; i < 5; i++) {
+		s.push(generateRunOnceStarategy(doSneakHandler))
+	}
+	minescript.doStrategy(minescript.stack(s));
+}
+```
+
+Then you can simply use this in your script to do a sneak + right click at the position you are looking at:
+```javascript
+doSneakRightClick();
+```
+
 ## List sheep colors
 This advanced example shows how to list all sheep in range and then kill them in a way that leaves 20 sheep per color.
 
