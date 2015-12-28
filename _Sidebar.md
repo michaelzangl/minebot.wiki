@@ -14,3 +14,5 @@
 * [Plain files](https://github.com/michaelzangl/minebot/wiki/Run)
 * [Javascript API](https://github.com/michaelzangl/minebot/wiki/Javascript-API)
 * [Javascript Examples](https://github.com/michaelzangl/minebot/wiki/Javascript-Examples)
+
+**[AimBow](https://github.com/michaelzangl/minebot/wiki/AimBow)** - Bow aiming
