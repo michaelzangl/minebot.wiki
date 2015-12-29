@@ -132,6 +132,18 @@ Respawn if required (just in case you were killed...):
     }
 ```
 
+```Javascript
+function waitForDay() {
+	while (minescript.getCurrentTime() > 11000) {
+		doWait(1);
+		if (minescript.getCurrentTime() > 12100) {
+//			Sleeping is not supported (yet)
+//			var s = minescript.strategy("minebot", "sleep");
+//			minescript.doStrategy(s);
+		}
+	}
+}
+```
 ## Scanning the chat
 
 ```Javascript
