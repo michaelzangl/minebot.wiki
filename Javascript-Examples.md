@@ -172,7 +172,6 @@ You need to use the nashorn JS engine (Java 8 or above) for this to work. All cu
 
 You can extend the stop strategy to stop on custom conditions
 ```Javascript
-
 function generateStopStrategy(whenToStop, force, description) {
 	var StopOnConditionStrategy = Java.type("net.famzangl.minecraft.minebot.ai.strategy.StopOnConditionStrategy");
 	var StopCondition = Java.type("net.famzangl.minecraft.minebot.ai.strategy.StopOnConditionStrategy$StopCondition");
@@ -345,6 +344,32 @@ Then you can simply use this in your script to do a sneak + right click at the p
 ```javascript
 doSneakRightClick();
 ```
+### Search for entities
+This searches for cow around you (20m). As soon as a cow is found, the bot starts killing it and collecting the XP. As soon as there is no cow around, the bot pauses and waits for a new cow to spawn.
+```javascript
+function hasCowAround() {
+	// Change this to e.g. > 10 to only kill if there are more than 10 animals in range.
+	return minescript.getEntities("@e[r=20,type=Cow]").length > 0;
+}
+
+function stopWhenNoCowAround() {
+	return generateStopStrategy(function(h) {
+		return !hasCowAround();
+		}, true, "Stop when no cow around.");
+}
+
+while(true) {
+	minescript.setDescription("Waiting for Cow to appear.");
+	while (!hasCowAround()) {
+		pause(1);
+	}
+	minescript.setDescription("Killing cow.");
+	minescript.doStrategy(minescript.stack(
+			stopWhenNoCowAround(),
+			minescript.strategy("minebot", "kill", "cow")));
+}
+```
+
 
 ## List sheep colors
 This advanced example shows how to list all sheep in range and then kill them in a way that leaves 20 sheep per color.
@@ -353,7 +378,7 @@ This advanced example shows how to list all sheep in range and then kill them in
 	var colors = {};
 	var totalSheep = 0;
 	var sheepToLeave = 20; // Total of 320 sheep. Brings you to level 30 by feeding once.
-	minescript.getEntities(net.minecraft.entity.passive.EntitySheep, 100).forEach(function(sheep) {
+	minescript.getEntities("@e[r=20,type=Sheep]").forEach(function(sheep) {
 	  if (sheep.getColor() in colors)
 	    colors[sheep.getColor()]++;
 	  else
