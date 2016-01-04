@@ -1,4 +1,4 @@
-Minebot will chose a tool that is suitable for the block it attempts to destroy. Preferences can be changed using the [settings file](https://github.com/michaelzangl/minebot/wiki/Tools).
+Minebot will chose a tool that is suitable for the block it attempts to destroy. Preferences can be changed using the [settings file](https://github.com/michaelzangl/minebot/wiki/Settings).
 
 ## Tool use algorithm
 
