@@ -206,6 +206,8 @@ function stopOnChatMessage() {
 	//              ^ Replace this with the color code your server uses.
 	//   Stop as soon as that person is mentioned (join message, ...)
 	//      /supUserName/
+	//   Stop as soon as the word test is in the message:
+	//      /\btest\b/
 
 
 	// we ignore old messages
@@ -216,7 +218,7 @@ function stopOnChatMessage() {
 			var messages = minescript.getChatMessages();
 			// this goes through all new messages
 			for (; messageCount < messages.length; messageCount++) {
-				stopReceived |= (messages[messageCount].textFormatted + "").matches(re);
+				stopReceived |= re.test(messages[messageCount].textFormatted + "");
 			}
 			return stopReceived;
 		}, false, "Stop when moving down.");
