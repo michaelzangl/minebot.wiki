@@ -5,6 +5,11 @@
 * [Animals](https://github.com/michaelzangl/minebot/wiki/Animal-farming)
 * [Wood](https://github.com/michaelzangl/minebot/wiki/Wood-farming)
 
+**Getting somewhere**
+* [Airbridge](https://github.com/michaelzangl/minebot/wiki/Airbridge)
+* [Walking](https://github.com/michaelzangl/minebot/wiki/Walking)
+* [Roads](https://github.com/michaelzangl/minebot/wiki/Roads)
+
 **Building**
 * ~~[Quick start guide](#)~~
 * ~~[Creating build scripts](#)~~
