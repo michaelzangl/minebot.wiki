@@ -4,7 +4,9 @@ Minebot can help you manage your inventory. Some of this is only useful in scrip
 
 Minebot can store your inventory content in chests. For this to work, each chest must be accessible to the bot - it needs to be able to [walk to it](#path).
 
-Prepare your storage area by putting item frames on the chests. Put whatever you want the bot to store in that chest in the item frame. Then simply run the store command next to the chests and the bot will automatically sort your inventory into the chests. Items for which no matching chest is found stay in your inventory.
+Prepare your storage area by putting item frames on the chests. Put whatever you want the bot to store in that chest in the item frame. Alternativelly, you can place signs on them and write one or more item names on that sign. Signs standing in front of the chest won't work, the sigh needs to be hanging on the chest.
+
+Then simply run the store command next to the chests and the bot will automatically sort your inventory into the chests. Items for which no matching chest is found stay in your inventory.
 
 ```
 /minebot store
@@ -108,4 +110,4 @@ Some crafting recipes are not recognized yet. There is no workaround.
 
 ## <a name="path"></a> Pathfinding
 
-The bot will walk towards the chest or crafting table. For this to work, there needs to be a clear path that only contains horizontal movements. For now, the bot cannot walk upwards but can walk downwards. The bot needs to stand in front of the block it should interact with and have a clear line of sight with it - only torches and air may be in the way.
+The bot will walk towards the chest or crafting table. For this to work, there needs to be a clear path that only contains horizontal movements. The bot needs to stand in front of the block it should interact with and have a clear line of sight with it - only torches and air may be in the way.
